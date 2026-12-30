@@ -1,13 +1,23 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { puzzle, classifier, quantumSettings } from "./settings.js";
-import { bfs, classify, hadamard, isSame, keyOf, locate, neighbors, probabilityOne, sampleOnes } from "./logic.js";
+import { quantumSettings } from "./settings.js";
+import { firstChallenge, modes, nextChallenge, rememberChallenge, circuitProbability } from "./challenges.js";
+import { bfs, classify, isSame, keyOf, locate, neighbors, sampleOnes } from "./logic.js";
 
-const start = locate(puzzle, "S"), goal = locate(puzzle, "G");
-const best = bfs(puzzle, start, goal);
-const marks = new Set(best?.slice(1).map(keyOf) ?? []);
+function DynamicActivity({ type, label, Activity }) {
+  const [challenge, setChallenge] = useState(() => firstChallenge(type));
+  const key = modes[type].key(challenge);
+  useEffect(() => rememberChallenge(type, challenge), [type, challenge]);
+  return <>
+    <div className="lab-controls lab-next"><button type="button" onClick={() => setChallenge(nextChallenge(type, key))}>{label}</button></div>
+    <Activity key={key} challenge={challenge} />
+  </>;
+}
 
-function SearchGame() {
+function SearchGame({ challenge: puzzle }) {
+  const start = locate(puzzle, "S"), goal = locate(puzzle, "G");
+  const best = bfs(puzzle, start, goal);
+  const marks = new Set(best?.slice(1).map(keyOf) ?? []);
   const [route, setRoute] = useState([start]);
   const [showHint, setHint] = useState(false);
   const current = route.at(-1), moves = route.length - 1, solved = isSame(current, goal);
@@ -44,7 +54,7 @@ function SearchGame() {
     <p className="lab-status" role="status">{result}{showHint ? (best ? ` The highlighted BFS route takes ${best.length-1} moves.` : " BFS could not reach the goal.") : ""}</p>
   </div>;
 }
-function NearestNeighbor() {
+function NearestNeighbor({ challenge: classifier }) {
   const [choice, setChoice] = useState("");
   const {query,examples} = classifier;
   const closest = classify(query,examples);
@@ -61,30 +71,31 @@ function NearestNeighbor() {
     <p className="lab-status" role="status">{choice && `${choice===closest.label ? "Correct." : "Not quite."} The nearest point is (${closest.x}, ${closest.y}), at distance ${Math.sqrt(closest.squaredDistance).toFixed(2)}. Its label is ${closest.label}.`}</p>
   </div>;
 }
-function QuantumPractice() {
-  const [gates, setGates] = useState(0);
+function QuantumPractice({ challenge }) {
+  const [guess, setGuess] = useState(null);
   const [tally, setTally] = useState(null);
-  const prob = probabilityOne(gates % 2 ? hadamard([1,0]) : [1,0]);
-  function measure(count) {
-    const ones = sampleOnes(prob,count);
-    setTally({ones,zeros:count-ones,count});
-  }
+  const {initial,gates} = challenge;
+  const probability = circuitProbability(initial,gates);
   return <div className="lab-card">
-    <p><strong>Starting state:</strong> |0⟩ · Hadamard gates applied: {gates}</p>
-    <div className="lab-tally"><span>P(0) = {Math.round((1-prob)*100)}%</span><span>P(1) = {Math.round(prob*100)}%</span></div>
-    <p className="lab-explain">Each trial prepares a fresh qubit with the same gates, then measures it once. These are classical simulations, not a connection to quantum hardware.</p>
+    <p><strong>Starting state:</strong> |{initial}⟩ · <strong>Apply in order:</strong> {Array.from(gates).join(" → ")}</p>
+    <p>What is the chance of measuring 1?</p>
     <div className="lab-controls">
-      <button type="button" onClick={() => {setGates(n=>n+1);setTally(null)}}>Apply Hadamard</button>
-      <button type="button" onClick={() => measure(1)}>Measure once</button>
-      <button type="button" onClick={() => measure(quantumSettings.batchSize)}>Run {quantumSettings.batchSize} trials</button>
-      <button type="button" onClick={() => {setGates(0);setTally(null)}}>Reset</button>
+      {[0,0.5,1].map(value => <button type="button" key={value} aria-pressed={guess===value} onClick={() => setGuess(value)}>{100*value}%</button>)}
     </div>
-    <p className="lab-status" role="status">{tally ? `Latest ${tally.count === 1 ? "trial" : "batch"}: ${tally.zeros} outcome 0, ${tally.ones} outcome 1.` : `Configured probability of 1: ${Math.round(prob*100)}%.`}</p>
+    <p className="lab-status" role="status">{guess!==null ? (guess===probability ? "Correct. " : "Not quite. ") + "The calculated probability of 1 is " + (100*probability) + "%." : ""}</p>
+    <div className="lab-controls">
+      <button type="button" disabled={guess===null} onClick={() => setTally(sampleOnes(probability,1))}>Measure once</button>
+      <button type="button" disabled={guess===null} onClick={() => setTally({ ones: sampleOnes(probability,quantumSettings.batchSize), size:quantumSettings.batchSize })}>Run {quantumSettings.batchSize} trials</button>
+    </div>
+    <p className="lab-status" role="status">{tally===null ? "Make a prediction first. Each trial prepares a fresh simulated qubit." : typeof tally==="number" ? "Measured "+tally+"." : `${tally.size-tally.ones} outcome 0, ${tally.ones} outcome 1.`}</p>
   </div>;
 }
-const apps = { "search-app": SearchGame, "classification-app": NearestNeighbor, "quantum-app": QuantumPractice };
-for (const [id, Component] of Object.entries(apps)) {
+const apps = {
+  "search-app": ["maze", "New maze", SearchGame],
+  "classification-app": ["classifier", "New classification question", NearestNeighbor],
+  "quantum-app": ["quantum", "New quantum challenge", QuantumPractice]
+};
+for (const [id, [type,label,Activity]] of Object.entries(apps)) {
   const element = document.getElementById(id);
-  if (element) createRoot(element).render(<Component />);
+  if (element) createRoot(element).render(<DynamicActivity type={type} label={label} Activity={Activity} />);
 }
-

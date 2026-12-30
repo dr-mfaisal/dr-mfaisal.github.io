@@ -18,3 +18,5 @@
 .lab-samples li, .lab-tally span { display: inline-block; background: var(--paper); border: 1px solid var(--rule); border-radius: .4rem; padding: .35rem .65rem; }
 .lab-explain { margin-top: .75rem; color: var(--muted); }
 
+
+.lab-next { margin-block: 1rem .55rem; }
