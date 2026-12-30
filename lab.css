@@ -20,3 +20,13 @@
 
 
 .lab-next { margin-block: 1rem .55rem; }
+
+.lab-collection { margin-block: 1.15rem .35rem; padding: .65rem .75rem; border: 1px solid var(--rule); border-radius: .45rem; background: var(--card); }
+.lab-collection label { font-weight: 700; }
+.lab-collection select { max-width: 100%; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: .35rem; padding: .35rem .5rem; }
+.lab-selection { margin-block: .2rem .8rem; color: var(--muted); font-size: .92rem; }
+.lab-lights { max-width: 18rem; }
+.lab-lights button[aria-disabled="false"] { cursor: pointer; }
+.lab-sequence { display: flex; flex-wrap: wrap; gap: .5rem; padding-left: 0; margin-block: .25rem .8rem; list-style: none; }
+.lab-sequence li { font-variant-numeric: tabular-nums; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: .35rem; text-align: center; padding: .35rem .6rem; min-width: 2.4rem; font-weight: 700; }
+.lab-card h4 { margin: 0 0 .45rem; }

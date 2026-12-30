@@ -1,0 +1,77 @@
+/* Edit the palette here; scene order and motion timing are in ambient.js. */
+#ambient {
+  --ambient-surface: #e8f0e9;
+  --ambient-glow: #c9e1d8;
+  --ambient-teal: 22, 97, 86;
+  --ambient-blue: 50, 98, 126;
+  --ambient-olive: 104, 112, 66;
+}
+[data-theme="dark"] #ambient {
+  --ambient-surface: #192d27;
+  --ambient-glow: #244740;
+  --ambient-teal: 116, 217, 193;
+  --ambient-blue: 139, 191, 222;
+  --ambient-olive: 197, 206, 138;
+}
+.ambient-panel {
+  display: grid;
+  grid-template-columns: minmax(15rem, 1fr) minmax(0, 1.55fr);
+  align-items: stretch;
+  border: 1px solid var(--rule);
+  border-radius: .75rem;
+  overflow: hidden;
+  background: var(--card);
+}
+.ambient-copy {
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+}
+.ambient-copy h2 { font-size: clamp(1.75rem, 4vw, 2.2rem); }
+.ambient-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-top: 1.1rem;
+}
+.ambient-controls button {
+  min-height: 2.75rem;
+  padding: .38rem .65rem;
+  color: var(--accent);
+  border: 1px solid var(--rule);
+  border-radius: .4rem;
+  background: var(--paper);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.ambient-controls button:hover { background: var(--shade); }
+.ambient-current { margin: .7rem 0 0; color: var(--muted); font-size: .87rem; }
+.ambient-view {
+  position: relative;
+  min-height: 14rem;
+  height: 100%;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 48% 44%, var(--ambient-glow), var(--ambient-surface) 76%);
+}
+.ambient-view canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ambient-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 42rem) {
+  .ambient-panel { grid-template-columns: minmax(0, 1fr); }
+  .ambient-view { height: clamp(12rem, 55vw, 17rem); min-height: 0; }
+}
+@media print { #ambient { display: none; } }

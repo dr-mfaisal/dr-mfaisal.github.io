@@ -1,3 +1,4 @@
+import { Collection, games, lectures, practice, LightsOut, SortingGame, MiniLecture, Question } from "./collection.jsx";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { quantumSettings } from "./settings.js";
@@ -90,12 +91,21 @@ function QuantumPractice({ challenge }) {
     <p className="lab-status" role="status">{tally===null ? "Make a prediction first. Each trial prepares a fresh simulated qubit." : typeof tally==="number" ? "Measured "+tally+"." : `${tally.size-tally.ones} outcome 0, ${tally.ones} outcome 1.`}</p>
   </div>;
 }
-const apps = {
-  "search-app": ["maze", "New maze", SearchGame],
-  "classification-app": ["classifier", "New classification question", NearestNeighbor],
-  "quantum-app": ["quantum", "New quantum challenge", QuantumPractice]
+const gameActivities = {
+  maze: <DynamicActivity type="maze" label="New maze" Activity={SearchGame} />,
+  lights: <LightsOut />,
+  sorting: <SortingGame />
 };
-for (const [id, [type,label,Activity]] of Object.entries(apps)) {
-  const element = document.getElementById(id);
-  if (element) createRoot(element).render(<DynamicActivity type={type} label={label} Activity={Activity} />);
+const practiceActivities = {
+  classifier: <DynamicActivity type="classifier" label="New classification question" Activity={NearestNeighbor} />,
+  quantum: <DynamicActivity type="quantum" label="New quantum challenge" Activity={QuantumPractice} />
+};
+const roots = {
+  "games-app": <Collection name="game" entries={games} renderEntry={entry=>gameActivities[entry.id]} />,
+  "lectures-app": <Collection name="lesson" entries={lectures} renderEntry={entry=><MiniLecture entry={entry} />} />,
+  "practice-app": <Collection name="practice activity" entries={practice} renderEntry={entry=>practiceActivities[entry.id] ?? <Question entry={entry} />} />
+};
+for (const [id, element] of Object.entries(roots)) {
+  const mount = document.getElementById(id);
+  if (mount) createRoot(mount).render(element);
 }
