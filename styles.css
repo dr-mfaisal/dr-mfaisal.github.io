@@ -1,5 +1,8 @@
 * { box-sizing: border-box; }
 :root {
+  /* Edit these tokens to change the whole site. */
+  --on-accent: #ffffff;
+  --content-width: 68rem;
   color-scheme: light;
   --ink: #172b29;
   --muted: #455b56;
@@ -13,7 +16,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 s
 a { color: var(--accent); text-underline-offset: .22em; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-.wrap { width: min(100% - 2rem, 68rem); margin-inline: auto; }
+.wrap { width: min(100% - 2rem, var(--content-width)); margin-inline: auto; }
 .skip { position: absolute; top: .8rem; left: .8rem; transform: translateY(-200%); padding: .5rem .8rem; background: var(--card); z-index: 10; }
 .skip:focus { transform: none; }
 .masthead { border-bottom: 1px solid var(--rule); }
@@ -31,7 +34,7 @@ h3 { font-size: 1.12rem; line-height: 1.38; margin: 0 0 .65rem; }
 p { margin: 0 0 .95rem; max-width: 66ch; }
 .lead { font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.4; }
 .actions { margin-top: 1.55rem; }
-.button { background: var(--accent); border-radius: .4rem; color: white; font-weight: 700; padding: .62rem .92rem; text-decoration: none; }
+.button { background: var(--accent); border-radius: .4rem; color: var(--on-accent); font-weight: 700; padding: .62rem .92rem; text-decoration: none; }
 .button:hover { text-decoration: underline; }
 .text-link { font-weight: 700; }
 .recognition { background: var(--shade); border: 1px solid var(--rule); border-top: 4px solid var(--accent); border-radius: .55rem; padding: 1.35rem; }
@@ -46,3 +49,36 @@ article { background: var(--card); border: 1px solid var(--rule); border-radius:
 footer { border-top: 1px solid var(--rule); color: var(--muted); padding: 1.2rem 0; font-size: .9rem; }
 @media (max-width: 45rem) { .hero, .cards { grid-template-columns: 1fr; } }
 @media (max-width: 28rem) { .masthead-inner { align-items: flex-start; flex-direction: column; } }
+
+/* Dark palette: the same tokens work across all pages. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e8f2ec;
+  --muted: #adc6ba;
+  --accent: #85dec6;
+  --on-accent: #102620;
+  --paper: #14201d;
+  --card: #1c2d27;
+  --rule: #476358;
+  --shade: #243a32;
+}
+.cv-header { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; padding-block: clamp(2rem, 6vw, 4.5rem) 2rem; }
+.cv-header h1 { font-size: clamp(2.25rem, 6vw, 4rem); }
+.cv-photo { width: min(100%, 8rem); aspect-ratio: 4 / 5; display: grid; place-items: center; text-align: center; color: var(--muted); background: var(--shade); border: 1px dashed var(--rule); border-radius: .65rem; margin: 0; overflow: hidden; }
+img.cv-photo { object-fit: cover; }
+.cv-content { max-width: 52rem; }
+.cv-content li { padding-block: .23rem; }
+.cv-content li + li { margin-top: .25rem; }
+.cv-content h3:not(:first-child) { margin-top: 1.1em; }
+.cv-links { display: flex; gap: .6rem 1.1rem; flex-wrap: wrap; }
+@media print {
+  html[data-theme] { color-scheme: light; --ink: #111; --paper: #fff; --muted: #444; --accent: #111; --rule: #aaa; }
+  .masthead, .skip, footer, .no-print, .cv-photo:not(img) { display: none !important; }
+  .wrap { width: 100%; }
+  .cv-header, .cv-content .section { padding-block: .6rem; }
+  .cv-content { max-width: none; }
+  h2, h3 { break-after: avoid; }
+  li { break-inside: avoid; }
+  body { font-size: 10pt; }
+}
+

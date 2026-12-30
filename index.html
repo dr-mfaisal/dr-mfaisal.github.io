@@ -4,9 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Muhammad Faisal, computer science lecturer at KFUPM. Teaching, selected publications, and research in interpretable forecasting.">
-  <meta name="theme-color" content="#f4f5ef">
+  
   <title>Muhammad Faisal | Teaching &amp; Research</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="widgets.css">
+  <script src="theme.js"></script>
+  <script src="widgets.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
@@ -17,6 +20,9 @@
         <a href="#research">Research</a>
         <a href="#teaching">Teaching</a>
         <a href="#profiles">Profiles</a>
+        <a href="cv.html">CV</a>
+        <a href="lab.html">Learning Lab</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" hidden>Dark mode</button>
       </nav>
     </div>
   </header>
@@ -28,7 +34,8 @@
         <p class="lead">I teach computing and study how interpretable models can help make sense of change over time.</p>
         <p>I am a Lecturer in the Department of Information and Computer Science at King Fahd University of Petroleum &amp; Minerals. My research interests include Fuzzy Systems, Time-series Forecasting, and Applied Machine Learning.</p>
         <div class="actions">
-          <a class="button" href="#research">Explore my research</a>
+          <a class="button" href="cv.html">View academic CV</a>
+          <a class="text-link" href="#research">Explore my research</a>
           <a class="text-link" href="#teaching">See my teaching</a>
         </div>
       </div>
@@ -71,7 +78,51 @@
         <li><a href="https://www.linkedin.com/in/muhammad-faisal-a5548698/">LinkedIn</a></li>
       </ul>
     </section>
+    <section class="section" aria-labelledby="lab-title">
+      <p class="label">04 / Explore</p>
+      <h2 id="lab-title">Computer Science Learning Lab</h2>
+      <p>Play a search puzzle and try short exercises in AI and quantum computing.</p>
+      <a class="text-link" href="lab.html">Open the Learning Lab</a>
+    </section>
+    <section class="section" id="local-info" aria-labelledby="local-info-title">
+  <p class="label">Around the region</p>
+  <h2 id="local-info-title">Weather &amp; prayer times</h2>
+  <div class="cards pu-cards" id="pu-tools" hidden>
+    <article aria-labelledby="pu-weather-title">
+      <h3 id="pu-weather-title">Current weather</h3>
+      <div class="pu-controls">
+        <label for="pu-weather-city">City</label>
+        <select id="pu-weather-city">
+          <option value="dhahran">Dhahran</option>
+          <option value="khobar">Al Khobar</option>
+          <option value="karachi">Karachi</option>
+        </select>
+        <button type="button" id="pu-weather-refresh">Refresh</button>
+        <button type="button" id="pu-weather-location" aria-describedby="pu-location-note">Use my location</button>
+      </div>
+      <p class="pu-note" id="pu-location-note">Optional: if you allow location access, rounded coordinates are sent to Open-Meteo for this lookup. The site does not save your location.</p>
+      <p class="pu-status" id="pu-weather-status" role="status">Loading weather…</p>
+      <p class="pu-note">Model data: <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>); temperatures rounded.</p>
+    </article>
+    <article aria-labelledby="pu-prayer-title">
+      <h3 id="pu-prayer-title">Today’s prayer times</h3>
+      <div class="pu-controls">
+        <label for="pu-prayer-city">City</label>
+        <select id="pu-prayer-city">
+          <option value="dhahran">Dhahran</option>
+          <option value="khobar">Al Khobar</option>
+        </select>
+        <button type="button" id="pu-prayer-refresh">Refresh</button>
+      </div>
+      <p class="pu-status" id="pu-prayer-status" role="status">Loading prayer times…</p>
+      <dl class="pu-prayers" id="pu-prayer-times" hidden></dl>
+      <p class="pu-note">Calculated by <a href="https://aladhan.com/prayer-times-api">AlAdhan</a> using the Umm Al-Qura, Makkah method. For congregation times or local adjustments, check your mosque.</p>
+    </article>
+  </div>
+  <noscript><p>Enable JavaScript for weather and daily prayer times.</p></noscript>
+</section>
   </main>
   <footer><div class="wrap">Muhammad Faisal <span aria-hidden="true">·</span> Personal academic website</div></footer>
 </body>
 </html>
+

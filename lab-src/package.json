@@ -1,0 +1,12 @@
+{
+  "name": "faisal-portfolio-learning-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild app.jsx --bundle --minify --jsx=automatic --define:process.env.NODE_ENV=\"'production'\" --legal-comments=eof --outfile=../js/lab.js",
+    "test": "node --test"
+  },
+  "dependencies": {"react": "19.2.0", "react-dom": "19.2.0"},
+  "devDependencies": {"esbuild": "0.25.12"}
+}
+

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Learn computer science with a search puzzle and hands-on AI and quantum basics.">
+<title>Computer Science Lab | Muhammad Faisal</title>
+<script src="./theme.js"></script>
+<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./widgets.css">
+<link rel="stylesheet" href="./lab.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="masthead"><div class="wrap masthead-inner">
+<a class="wordmark" href="./index.html">Muhammad Faisal</a>
+<nav aria-label="Main navigation"><a href="./index.html">Home</a><a href="./cv.html">CV</a><a href="./lab.html" aria-current="page">Learning lab</a><button type="button" class="theme-toggle" data-theme-toggle hidden>Dark mode</button></nav>
+</div></header>
+<main id="main" class="wrap">
+<section class="lab-intro">
+<p class="label">Read · Play · Practice</p>
+<h1>Computer Science Lab</h1>
+<p class="lead">Build intuition by trying an idea, seeing the result, and explaining what happened.</p>
+<nav aria-label="Lab sections" class="lab-jump">
+<a href="#search">AI search puzzle</a><a href="#classification">Classify a point</a><a href="#quantum">Quantum basics</a>
+</nav>
+</section>
+<section id="search" class="section">
+<p class="label">Play / AI search</p>
+<h2>Find a route through the grid</h2>
+<p>Start at S and reach G using only neighboring squares, no diagonals. Each move costs one. Compare your route with breadth-first search (BFS), which checks positions in increasing order of moves from the start.</p>
+<div id="search-app"><p>Loading the search puzzle…</p></div>
+</section>
+<section id="classification" class="section">
+<p class="label">Practice / AI classification</p>
+<h2>Nearest neighbor</h2>
+<p>A 1-nearest-neighbor classifier uses the label of the closest labeled example. Treat distance as straight-line distance between coordinates. This small example has no equally close candidates.</p>
+<div id="classification-app"><p>Loading the classification practice…</p></div>
+</section>
+<section id="quantum" class="section">
+<p class="label">Practice / Quantum computing</p>
+<h2>One qubit, different outcomes</h2>
+<p>A qubit in the state |0⟩ always gives 0 when measured in the computational basis. A Hadamard gate changes it to a state that gives 0 or 1 with equal probability. A second Hadamard before measurement returns it to |0⟩.</p>
+<div id="quantum-app"><p>Loading the quantum simulation…</p></div>
+</section>
+<noscript><p>JavaScript is required to play the activities. The explanations above are still available.</p></noscript>
+</main>
+<footer><div class="wrap">Muhammad Faisal · Learning lab</div></footer>
+<script src="./js/lab.js" defer></script>
+</body>
+</html>
+
