@@ -1,17 +1,57 @@
-/* Edit the palette here; scene order and motion timing are in ambient.js. */
+/* Each scene's Canvas strokes use RGB triplets. The background uses CSS colors. */
 #ambient {
-  --ambient-surface: #e8f0e9;
-  --ambient-glow: #c9e1d8;
-  --ambient-teal: 22, 97, 86;
-  --ambient-blue: 50, 98, 126;
-  --ambient-olive: 104, 112, 66;
+  --ambient-surface: #e6efee;
+  --ambient-glow: #c5e7df;
+  --ambient-halo: #d3e3fb;
+  --ambient-a: 24, 105, 122;
+  --ambient-b: 0, 123, 108;
+  --ambient-c: 46, 91, 172;
+  --ambient-d: 119, 75, 166;
+}
+#ambient[data-scene="orbit"] {
+  --ambient-surface: #ebebf8;
+  --ambient-glow: #efdeff;
+  --ambient-halo: #d2e4fa;
+  --ambient-a: 89, 73, 166;
+  --ambient-b: 22, 111, 154;
+  --ambient-c: 159, 64, 127;
+  --ambient-d: 150, 89, 30;
+}
+#ambient[data-scene="ribbon"] {
+  --ambient-surface: #f6ebe9;
+  --ambient-glow: #fbe5bf;
+  --ambient-halo: #efddf3;
+  --ambient-a: 160, 64, 128;
+  --ambient-b: 170, 67, 74;
+  --ambient-c: 150, 88, 17;
+  --ambient-d: 103, 75, 164;
 }
 [data-theme="dark"] #ambient {
-  --ambient-surface: #192d27;
-  --ambient-glow: #244740;
-  --ambient-teal: 116, 217, 193;
-  --ambient-blue: 139, 191, 222;
-  --ambient-olive: 197, 206, 138;
+  --ambient-surface: #152529;
+  --ambient-glow: #1b4646;
+  --ambient-halo: #263b5d;
+  --ambient-a: 122, 217, 232;
+  --ambient-b: 103, 231, 197;
+  --ambient-c: 126, 168, 247;
+  --ambient-d: 187, 146, 250;
+}
+[data-theme="dark"] #ambient[data-scene="orbit"] {
+  --ambient-surface: #222338;
+  --ambient-glow: #39274c;
+  --ambient-halo: #23425c;
+  --ambient-a: 177, 149, 250;
+  --ambient-b: 109, 202, 242;
+  --ambient-c: 247, 146, 207;
+  --ambient-d: 252, 203, 127;
+}
+[data-theme="dark"] #ambient[data-scene="ribbon"] {
+  --ambient-surface: #33252b;
+  --ambient-glow: #543c30;
+  --ambient-halo: #463052;
+  --ambient-a: 250, 149, 207;
+  --ambient-b: 249, 153, 139;
+  --ambient-c: 252, 204, 122;
+  --ambient-d: 198, 155, 253;
 }
 .ambient-panel {
   display: grid;
@@ -51,7 +91,8 @@
   height: 100%;
   isolation: isolate;
   overflow: hidden;
-  background: radial-gradient(ellipse at 48% 44%, var(--ambient-glow), var(--ambient-surface) 76%);
+  background: radial-gradient(ellipse at 37% 45%, var(--ambient-glow), transparent 70%),
+    radial-gradient(ellipse at 74% 62%, var(--ambient-halo), var(--ambient-surface) 76%);
 }
 .ambient-view canvas {
   position: absolute;

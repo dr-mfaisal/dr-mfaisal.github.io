@@ -1,0 +1,19 @@
+/* Keep the shared site navigation available on Home, CV and Learning Lab. */
+@media screen {
+  html { scroll-padding-top: var(--masthead-clearance, 5.5rem); }
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 35;
+    background: var(--paper);
+  }
+  .skip { position: fixed; z-index: 50; }
+  .masthead-inner { padding-block: .58rem; }
+  .masthead nav { row-gap: .35rem; }
+  .masthead nav a { padding-block: .2rem; }
+}
+@media screen and (max-width: 45rem) {
+  html { scroll-padding-top: var(--masthead-clearance, 8.5rem); }
+  .masthead-inner { gap: .3rem .85rem; }
+  .masthead nav { column-gap: .9rem; }
+}

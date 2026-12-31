@@ -28,7 +28,7 @@
   let width = 0;
   let height = 0;
   let scale = 1;
-  let colors = {};
+  let colors = [];
   let visible = !("IntersectionObserver" in window);
   let paused = motion.matches || load(keys.paused) === "true";
   let raf = null;
@@ -71,11 +71,11 @@
     const point = (x, z) => project(x, .26 * Math.sin(1.9 * x + 1.5 * z - t * .38) + .11 * Math.cos(2.1 * z + t * .24), z);
     for (let i = 0; i <= 14; i += 1) {
       const z = (i / 14 - .5) * 3;
-      curve(32, u => point((u - .5) * 3.65, z), i % 3 === 0 ? colors.blue : colors.teal, .21 + .10 * i / 14, i % 3 === 0 ? 1.25 : 1);
+      curve(32, u => point((u - .5) * 3.65, z), colors[Math.min(3, Math.floor(i * 4 / 15))], .49 + .17 * i / 14, i % 3 === 0 ? 1.55 : 1.2);
     }
     for (let i = 0; i <= 12; i += 1) {
       const x = (i / 12 - .5) * 3.65;
-      curve(32, u => point(x, (u - .5) * 3), colors.teal, .13);
+      curve(32, u => point(x, (u - .5) * 3), colors[Math.min(3, Math.floor(i * 4 / 13))], .19);
     }
   }
   function orbit(t) {
@@ -87,14 +87,14 @@
         const flatten = Math.sin(a) * radius;
         return project(radius * Math.cos(a), tilt * radius * Math.cos(a) + .17 * flatten, flatten);
       };
-      const color = r % 2 === 0 ? colors.blue : colors.teal;
-      curve(58, u => onRing(u * tau), color, .32);
+      const color = colors[r];
+      curve(58, u => onRing(u * tau), color, .58, 1.45);
       const p = onRing(t * (.37 - r * .054) + r * 1.62);
-      dot(p, 3 + .65 * (p.depth + 1), color, .72);
-      dot(p, 6 + .85 * (p.depth + 1), color, .09);
+      dot(p, 3 + .65 * (p.depth + 1), color, .92);
+      dot(p, 6 + .85 * (p.depth + 1), color, .16);
     }
     const core = project(0, 0, 0);
-    [20, 13, 7].forEach((r, i) => dot(core, r, colors.teal, [.045, .10, .52][i]));
+    [20, 13, 7].forEach((r, i) => dot(core, r, colors[3], [.07, .14, .68][i]));
   }
   function ribbon(t) {
     const project = camera(-.28 + t * .049, .28 + .12 * Math.sin(t * .18), 1.04);
@@ -104,18 +104,18 @@
     };
     for (let i = 0; i <= 8; i += 1) {
       const spread = (i / 8 - .5) * .57;
-      curve(100, u => point(u * tau * 2, spread), i % 2 === 0 ? colors.olive : colors.teal, i % 2 === 0 ? .28 : .14);
+      curve(100, u => point(u * tau * 2, spread), colors[Math.min(3, Math.floor(i * 4 / 9))], .51, i % 2 === 0 ? 1.45 : 1.15);
     }
     for (let i = 0; i < 43; i += 1) {
       const a = i * tau / 43;
-      curve(1, u => point(a, (u - .5) * .57), colors.teal, .21);
+      curve(1, u => point(a, (u - .5) * .57), colors[Math.floor(i * 4 / 43)], .34);
     }
   }
 
   const scenes = [
-    { title: "Tidal grid", render: tide },
-    { title: "Orbital rings", render: orbit },
-    { title: "Twisted ribbon", render: ribbon }
+    { key: "tide", title: "Tidal grid", render: tide },
+    { key: "orbit", title: "Orbital rings", render: orbit },
+    { key: "ribbon", title: "Twisted ribbon", render: ribbon }
   ];
   const last = load(keys.last);
   const n = last === null ? -1 : Number(last);
@@ -126,6 +126,8 @@
   function setScene(nextIndex, manual = false) {
     index = nextIndex;
     sceneAge = 0;
+    panel.dataset.scene = scenes[index].key;
+    readPalette();
     name.textContent = `Scene: ${scenes[index].title}`;
     save(keys.last, index);
     if (manual) announcement.textContent = `Now showing ${scenes[index].title}.`;
@@ -151,10 +153,10 @@
     ctx.lineJoin = "round";
     draw();
   }
-  function readPalette() {
+  function readPalette(redraw = false) {
     const style = getComputedStyle(panel);
-    colors = Object.fromEntries(["teal", "blue", "olive"].map(c => [c, style.getPropertyValue(`--ambient-${c}`).trim()]));
-    draw();
+    colors = ["a", "b", "c", "d"].map(c => style.getPropertyValue(`--ambient-${c}`).trim());
+    if (redraw) draw();
   }
   function shouldPlay() { return !paused && visible && !document.hidden; }
   function frame(stamp) {
@@ -213,7 +215,6 @@
   document.addEventListener("visibilitychange", sync);
   panel.hidden = false;
   setScene(index);
-  readPalette();
   resize();
   if ("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas.parentElement);
   else window.addEventListener("resize", resize);
@@ -221,6 +222,6 @@
     visible = entry.isIntersecting;
     sync();
   }).observe(canvas);
-  new MutationObserver(readPalette).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  new MutationObserver(() => readPalette(true)).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   sync();
 })();

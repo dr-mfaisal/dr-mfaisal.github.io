@@ -8,6 +8,8 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="widgets.css">
 <script src="theme.js"></script>
+  <link rel="stylesheet" href="sticky-nav.css">
+  <script src="sticky-nav.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -20,7 +22,7 @@
     <div>
       <p class="label">Academic CV</p>
       <h1>Muhammad Faisal, PhD</h1>
-      <p class="lead">Computer science lecturer and researcher at KFUPM</p>
+      <p class="lead">Lecturer, Department of Information and Computer Science, KFUPM</p>
       <p>Dhahran, Saudi Arabia · Excellence in Teaching Award, semester 252</p>
       <div class="cv-links no-print"><a href="https://scholar.google.com/citations?user=883FhX4AAAAJ&amp;hl=en">Google Scholar</a><a href="https://orcid.org/0000-0002-0818-3177">ORCID</a><a href="https://pure.kfupm.edu.sa/en/persons/muhammad-abdulrazzak/">KFUPM Pure</a><a href="https://www.linkedin.com/in/muhammad-faisal-a5548698/">LinkedIn</a><button type="button" id="print-cv" hidden>Print / save as PDF</button></div>
     </div>
@@ -28,15 +30,6 @@
     <figure class="cv-photo"><figcaption>Photo<br>placeholder</figcaption></figure>
   </header>
   <div class="cv-content">
-    <section class="section" id="appointments">
-      <h2>Academic appointments</h2>
-      <h3>King Fahd University of Petroleum &amp; Minerals (KFUPM)</h3>
-      <ul>
-        <li><strong>Lecturer (PhD), 2021–present:</strong> Department of Information and Computer Science (ICS) from semester 252; previously Computer and Information Technology at Dammam Community College (DCC).</li>
-        <li><strong>Lecturer-B, 2013–2020:</strong> Taught C programming and designed outcomes-aligned assessments; conducted doctoral research on multiple sclerosis.</li>
-        <li><strong>Lecturer, 2003–2013:</strong> Taught database systems, programming, web authoring, operating systems, and networks; developed Oracle XE labs.</li>
-      </ul>
-    </section>
     <section class="section" id="education">
       <h2>Education</h2>
       <ul>
@@ -45,9 +38,19 @@
         <li>BE, Computer Systems Engineering, NED University of Engineering and Technology, 1998</li>
       </ul>
     </section>
-    <section class="section" id="teaching-service">
-      <h2>Teaching &amp; academic service</h2>
+    <section class="section" id="appointments">
+      <h2>Academic appointments</h2>
+      <h3>King Fahd University of Petroleum &amp; Minerals (KFUPM)</h3>
       <ul>
+        <li><strong>Lecturer (PhD), 2021–present:</strong> Department of Information and Computer Science (ICS) from semester 252; previously Computer and Information Technology at Dammam Community College (DCC).</li>
+        <li><strong>Lecturer-B, 2013–2020:</strong> Taught C programming and designed outcomes-aligned assessments; conducted doctoral research on Multiple Sclerosis.</li>
+        <li><strong>Lecturer, 2003–2013:</strong> Taught database systems, programming, web authoring, operating systems, and networks; developed Oracle XE labs.</li>
+      </ul>
+    </section>
+    <section class="section" id="teaching-service">
+      <h2>Teaching, mentoring &amp; academic service</h2>
+      <ul>
+        <li>Taught 15 undergraduate courses across eight semesters (202–242), covering 46 lecture and lab sections.</li>
         <li>Taught ICS 104, Introduction to Programming in Python and C, using zyBooks for instruction and assessment.</li>
         <li>Designed the first CIT offerings of Computer Forensics (CIT 218) and Database Administration (CIT 224), introducing hands-on Oracle database exercises in CIT 224.</li>
         <li>Redesigned labs for CIT 124, CIT 127, and CIT 215 and used ClassPoint for participation activities in CIT 127.</li>
@@ -57,7 +60,7 @@
     </section>
     <section class="section" id="publications">
       <h2>Research &amp; selected publications</h2>
-      <p>Interpretable machine learning, genetic fuzzy systems, and time-series forecasting. My work includes implementing an interpretable forecasting model for multiple sclerosis progression.</p>
+      <p>Interpretable machine learning, genetic fuzzy systems, and time-series forecasting. My work includes implementing an interpretable forecasting model for Multiple Sclerosis progression.</p>
       <ul>
         <li>Faisal, M., Ahmed, M., Khan, S., &amp; Bunyan, R. F. (2026). <a href="https://doi.org/10.1007/s10489-026-07545-y">A Michigan style genetic fuzzy system framework for multiple sclerosis: towards a digital twin application</a>. <cite>Applied Intelligence</cite>, 56, Article 497.</li>
         <li>Al-Saggaf, U. M., Botalb, A., Faisal, M., Moinuddin, M., Alsaggaf, A. U., &amp; Alfakeh, S. A. (2022). <a href="https://doi.org/10.14569/IJACSA.2022.0131150">Constraints on hyper-parameters in deep learning convolutional neural networks</a>. <cite>International Journal of Advanced Computer Science and Applications</cite>, 13(11), 439–449.</li>

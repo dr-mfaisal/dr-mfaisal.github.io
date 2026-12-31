@@ -1,0 +1,63 @@
+.float-dashboard, .float-dashboard-reopen {
+  position: fixed;
+  z-index: 30;
+  right: max(.85rem, env(safe-area-inset-right));
+  bottom: max(.85rem, env(safe-area-inset-bottom));
+  background: var(--card, #fff);
+  color: var(--ink, #172b29);
+  border: 1px solid var(--rule, #c9d7ce);
+  border-radius: .65rem;
+  box-shadow: 0 .35rem 1.35rem rgb(0 0 0 / .15);
+}
+.float-dashboard {
+  box-sizing: border-box;
+  width: min(17rem, calc(100% - 1.7rem));
+  max-height: min(24rem, calc(100vh - 1.7rem));
+  max-height: min(24rem, calc(100dvh - 1.7rem));
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: .7rem;
+  font-size: .88rem;
+  line-height: 1.42;
+}
+.float-dashboard-placed { left: var(--float-x); top: var(--float-y); right: auto; bottom: auto; height: max-content; }
+.float-dashboard[hidden], .float-dashboard-reopen[hidden] { display: none !important; }
+.float-dashboard-head, .float-dashboard-actions, .float-dashboard-footer {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+}
+.float-dashboard-head { justify-content: space-between; align-items: start; }
+.float-dashboard-head h2 { font: inherit; font-weight: 750; margin: .35rem 0 0; }
+.float-dashboard-actions { flex: none; }
+.float-dashboard button, .float-dashboard-reopen {
+  font: inherit;
+  color: inherit;
+  background: var(--paper, #f7f8f3);
+  border: 1px solid var(--rule, #c9d7ce);
+  border-radius: .35rem;
+  min-height: 2rem;
+  min-width: 2rem;
+  padding: .25rem .45rem;
+  cursor: pointer;
+}
+.float-dashboard button:hover, .float-dashboard-reopen:hover { border-color: var(--accent, #07544c); }
+.float-dashboard-actions button { font-size: 1.15rem; line-height: 1; }
+.float-dashboard [data-float-move] { cursor: grab; touch-action: none; }
+.float-dashboard [data-float-move]:active { cursor: grabbing; }
+.float-dashboard-weather { margin: .55rem 0; font-weight: 650; overflow-wrap: anywhere; }
+.float-dashboard-quote { margin: .45rem 0 .6rem; padding-inline-start: .6rem; border-inline-start: 2px solid var(--accent, #07544c); }
+.float-dashboard-quote p { margin: 0; }
+.float-dashboard-footer button { font-size: .8rem; }
+.float-dashboard-reopen { font-size: .82rem; font-weight: 650; }
+.float-dashboard-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media print { .float-dashboard, .float-dashboard-reopen { display: none !important; } }
+
